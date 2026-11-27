@@ -1,0 +1,10 @@
+{
+  "name": "loom",
+  "version": "0.1.0",
+  "description": "LOOM Core: validates and installs company-approved Process Packs (declarative JSON) with a deterministic, offline validator, guides onboarding (team, role, projects, explanation style) and restores the minimal company, role and profile context at every session start.",
+  "author": {
+    "name": "Juhwan01"
+  },
+  "license": "Apache-2.0",
+  "keywords": ["process-pack", "validation", "enterprise"]
+}

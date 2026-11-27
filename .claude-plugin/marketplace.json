@@ -1,0 +1,13 @@
+{
+  "name": "loom",
+  "description": "LOOM: a fixed Core that loads company-approved Process Packs.",
+  "owner": {
+    "name": "Juhwan01"
+  },
+  "plugins": [
+    {
+      "name": "loom",
+      "source": "./plugins/loom"
+    }
+  ]
+}

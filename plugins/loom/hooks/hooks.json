@@ -1,0 +1,17 @@
+{
+  "description": "LOOM: injects the minimal company rules, the primary role's core perspective and the user's profile from the verified active Process Pack at session start, and again after resume, clear and compaction.",
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact|fork",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/scripts/loom.mjs\" hook session-start --data-dir \"${CLAUDE_PLUGIN_DATA}\"",
+            "timeout": 20
+          }
+        ]
+      }
+    ]
+  }
+}

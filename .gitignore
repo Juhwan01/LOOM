@@ -4,6 +4,9 @@
 # OS / editor
 .DS_Store
 
+# Node (dev tooling at the repo root; the plugin ships only the built bundle)
+node_modules/
+
 # Python
 __pycache__/
 *.pyc
