@@ -1,0 +1,27 @@
+{
+  "id": "skill.handoff",
+  "kind": "skill",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "policy.common"
+  ],
+  "optional": [],
+  "data": {
+    "title": "업무 전달",
+    "purpose": "확정 사실과 완료 조건 전달",
+    "instructions": [
+      "원본 요구사항과 승인 상태 확인",
+      "모르는 정보는 미확인으로 표시"
+    ],
+    "required_context": [
+      "work_id",
+      "requirements"
+    ],
+    "completion_criteria": [
+      "필수 정보 및 근거 표시"
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 628" width="1080" height="628" role="img" aria-label="Adaptive Onboarding in five steps">
+<title>Adaptive Onboarding in five steps</title>
+<rect width="1080" height="628" rx="28" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect x="32" y="32" width="1016" height="84" rx="16" fill="#234a5c" stroke="#234a5c" stroke-width="2"/>
+<text x="540.0" y="68" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">1. Install and import the Process Pack</text>
+<text x="540.0" y="95" text-anchor="middle" font-size="15.5" fill="#e3eef1">Check the admin-provided Pack · signature/origin · schema · references/scope</text>
+<path d="M540.0 125 V141 M535.0 136 L540.0 142 L545.0 136" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="152" width="1016" height="84" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="188" text-anchor="middle" font-size="21" font-weight="700" fill="#1b3447">2. Import a Credential Pack (optional)</text>
+<text x="540.0" y="215" text-anchor="middle" font-size="15.5" fill="#4a5b66">Check recipient/expiry/issuance policy · store in local secure storage · reuse existing connections</text>
+<path d="M540.0 245 V261 M535.0 256 L540.0 262 L545.0 256" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="272" width="1016" height="84" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="308" text-anchor="middle" font-size="21" font-weight="700" fill="#1b3447">3. Connect missing services</text>
+<text x="540.0" y="335" text-anchor="middle" font-size="15.5" fill="#4a5b66">Jira/Slack personal login; GitHub via an approved personal or admin-issued path; Figma optional install and OAuth</text>
+<path d="M540.0 365 V381 M535.0 376 L540.0 382 L545.0 376" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="392" width="1016" height="84" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="428" text-anchor="middle" font-size="21" font-weight="700" fill="#1b3447">4. Set up personal context</text>
+<text x="540.0" y="455" text-anchor="middle" font-size="15.5" fill="#4a5b66">Confirm name · team · primary/secondary roles · projects and responsibilities · explanation preference</text>
+<path d="M540.0 485 V501 M535.0 496 L540.0 502 L545.0 496" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="512" width="1016" height="84" rx="16" fill="#234a5c" stroke="#234a5c" stroke-width="2"/>
+<text x="540.0" y="548" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">5. Verify and start working</text>
+<text x="540.0" y="575" text-anchor="middle" font-size="15.5" fill="#e3eef1">Check real functionality · role-specific examples · limits and help</text>
+</g></svg>

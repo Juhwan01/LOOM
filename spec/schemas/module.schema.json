@@ -1,0 +1,1425 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "kind": {
+      "enum": [
+        "organization",
+        "role",
+        "policy",
+        "connection",
+        "project",
+        "mapping",
+        "guide",
+        "skill",
+        "response",
+        "template",
+        "notification",
+        "process",
+        "specialist-agent"
+      ]
+    },
+    "scope": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "enum": [
+            "company",
+            "team",
+            "project",
+            "role"
+          ]
+        },
+        "ref": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+        }
+      },
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "type": {
+                "const": "company"
+              }
+            }
+          },
+          "then": {
+            "not": {
+              "required": [
+                "ref"
+              ]
+            }
+          },
+          "else": {
+            "required": [
+              "ref"
+            ]
+          }
+        }
+      ]
+    },
+    "owner": {
+      "type": "string",
+      "minLength": 1
+    },
+    "required": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "optional": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+      },
+      "uniqueItems": true
+    },
+    "override_of": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+    },
+    "overridable_fields": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^/data/[a-z_]+$"
+      },
+      "uniqueItems": true
+    },
+    "data": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "id",
+    "kind",
+    "scope",
+    "owner",
+    "required",
+    "optional",
+    "data"
+  ],
+  "additionalProperties": false,
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "organization"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "teams": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "name",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "role_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "name",
+              "teams",
+              "role_refs"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "role"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mission": {
+                "type": "string",
+                "minLength": 1
+              },
+              "responsibilities": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "perspectives": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "decision_criteria": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "risks": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "collaboration": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "boundaries": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "audience_focus": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "name",
+              "description",
+              "mission",
+              "responsibilities",
+              "perspectives",
+              "decision_criteria",
+              "risks",
+              "collaboration",
+              "boundaries",
+              "audience_focus"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "policy"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "rules": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "mandatory": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "rules",
+              "mandatory"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "connection"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "enum": [
+                  "jira",
+                  "slack",
+                  "github",
+                  "figma",
+                  "docs"
+                ]
+              },
+              "resource": {
+                "type": "string",
+                "minLength": 1
+              },
+              "auth_modes": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "user_oauth",
+                    "personal_auth",
+                    "api_key",
+                    "managed_read_token"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "required": {
+                "type": "boolean"
+              },
+              "reuse_existing": {
+                "type": "boolean"
+              },
+              "allow_deferred": {
+                "type": "boolean"
+              },
+              "credential_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "capabilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "jira.read",
+                    "jira.write",
+                    "slack.read",
+                    "slack.notify",
+                    "github.read",
+                    "github.write",
+                    "figma.read",
+                    "figma.write",
+                    "docs.read",
+                    "docs.write"
+                  ]
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "provider",
+              "resource",
+              "auth_modes",
+              "required",
+              "reuse_existing",
+              "allow_deferred",
+              "capabilities"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "project"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string",
+                "minLength": 1
+              },
+              "team_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "jira_site": {
+                "type": "string",
+                "minLength": 1
+              },
+              "jira_issue_id": {
+                "type": "string",
+                "minLength": 1
+              },
+              "jira_issue_key": {
+                "type": "string",
+                "minLength": 1
+              },
+              "repositories": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "slack_channel": {
+                "type": "string",
+                "minLength": 1
+              },
+              "figma_links": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "document_links": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "owners": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "role_ref": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                    },
+                    "service_user_id": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "role_ref",
+                    "service_user_id"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "name",
+              "team_ref",
+              "jira_site",
+              "jira_issue_id",
+              "jira_issue_key",
+              "repositories",
+              "figma_links",
+              "document_links",
+              "owners"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "mapping"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "provider": {
+                "enum": [
+                  "jira",
+                  "slack",
+                  "github",
+                  "figma",
+                  "docs"
+                ]
+              },
+              "entries": {
+                "type": "object",
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                },
+                "additionalProperties": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            },
+            "required": [
+              "provider",
+              "entries"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "guide"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": {
+                "type": "string",
+                "minLength": 1
+              },
+              "examples": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "steps": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "title",
+              "description",
+              "examples",
+              "steps"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "skill"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "instructions": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "required_context": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "completion_criteria": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              }
+            },
+            "required": [
+              "title",
+              "purpose",
+              "instructions",
+              "required_context",
+              "completion_criteria"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "response"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "fields": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                    },
+                    "type": {
+                      "enum": [
+                        "string",
+                        "string_array",
+                        "boolean"
+                      ]
+                    },
+                    "required": {
+                      "type": "boolean"
+                    },
+                    "description": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "type",
+                    "required",
+                    "description"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "template_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "audience_adaptation": {
+                "type": "boolean"
+              },
+              "preserve_facts": {
+                "const": true
+              },
+              "missing_policy": {
+                "enum": [
+                  "draft",
+                  "block"
+                ]
+              }
+            },
+            "required": [
+              "fields",
+              "template_ref",
+              "audience_adaptation",
+              "preserve_facts",
+              "missing_policy"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "template"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "format": {
+                "enum": [
+                  "markdown",
+                  "plain_text"
+                ]
+              },
+              "text": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "required": [
+              "format",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "notification"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "channel_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "recipient_roles": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                },
+                "uniqueItems": true
+              },
+              "response_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "approval": {
+                "enum": [
+                  "per_action",
+                  "preapproved_policy"
+                ]
+              },
+              "dedupe": {
+                "enum": [
+                  "work_conflict",
+                  "event_id"
+                ]
+              },
+              "missing_recipient": {
+                "enum": [
+                  "draft",
+                  "block"
+                ]
+              }
+            },
+            "required": [
+              "channel_ref",
+              "recipient_roles",
+              "response_ref",
+              "approval",
+              "dedupe",
+              "missing_recipient"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "process"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "mode": {
+                "enum": [
+                  "agent_guided",
+                  "agent_action",
+                  "native_automation",
+                  "human_review",
+                  "template_only"
+                ]
+              },
+              "trigger": {
+                "type": "object",
+                "properties": {
+                  "type": {
+                    "enum": [
+                      "user_request",
+                      "conflict_detected",
+                      "jira_status_transition",
+                      "jira_assignee_changed",
+                      "jira_field_changed"
+                    ]
+                  },
+                  "status_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                  },
+                  "field_ref": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                  }
+                },
+                "required": [
+                  "type"
+                ],
+                "additionalProperties": false,
+                "allOf": [
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "jira_status_transition"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "status_ref"
+                      ]
+                    },
+                    "else": {
+                      "not": {
+                        "required": [
+                          "status_ref"
+                        ]
+                      }
+                    }
+                  },
+                  {
+                    "if": {
+                      "properties": {
+                        "type": {
+                          "const": "jira_field_changed"
+                        }
+                      }
+                    },
+                    "then": {
+                      "required": [
+                        "field_ref"
+                      ]
+                    },
+                    "else": {
+                      "not": {
+                        "required": [
+                          "field_ref"
+                        ]
+                      }
+                    }
+                  }
+                ]
+              },
+              "skill_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "response_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "notification_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "mapping_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "automation_ref": {
+                "type": "string",
+                "minLength": 1
+              },
+              "required_capabilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "jira.read",
+                    "jira.write",
+                    "slack.read",
+                    "slack.notify",
+                    "github.read",
+                    "github.write",
+                    "figma.read",
+                    "figma.write",
+                    "docs.read",
+                    "docs.write"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "optional_capabilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "jira.read",
+                    "jira.write",
+                    "slack.read",
+                    "slack.notify",
+                    "github.read",
+                    "github.write",
+                    "figma.read",
+                    "figma.write",
+                    "docs.read",
+                    "docs.write"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "fallback": {
+                "type": "object",
+                "propertyNames": {
+                  "enum": [
+                    "jira.read",
+                    "jira.write",
+                    "slack.read",
+                    "slack.notify",
+                    "github.read",
+                    "github.write",
+                    "figma.read",
+                    "figma.write",
+                    "docs.read",
+                    "docs.write"
+                  ]
+                },
+                "additionalProperties": {
+                  "enum": [
+                    "draft",
+                    "approved_documents",
+                    "ask_owner",
+                    "block"
+                  ]
+                }
+              },
+              "completion_criteria": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true
+              },
+              "condition": {
+                "$ref": "#/$defs/condition"
+              },
+              "fact_bindings": {
+                "type": "object",
+                "minProperties": 1,
+                "maxProperties": 64,
+                "propertyNames": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                },
+                "additionalProperties": {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "const": "jira_field"
+                    },
+                    "field_ref": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                    },
+                    "value_type": {
+                      "enum": [
+                        "string",
+                        "boolean",
+                        "number"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "field_ref",
+                    "value_type"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "scope_filter": {
+                "type": "object",
+                "properties": {
+                  "teams": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                    }
+                  },
+                  "projects": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                    }
+                  },
+                  "roles": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                    }
+                  }
+                },
+                "required": [],
+                "additionalProperties": false,
+                "minProperties": 1
+              },
+              "specialist_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              }
+            },
+            "required": [
+              "title",
+              "purpose",
+              "mode",
+              "trigger",
+              "required_capabilities",
+              "optional_capabilities",
+              "fallback",
+              "completion_criteria"
+            ],
+            "additionalProperties": false,
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "mode": {
+                      "const": "native_automation"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "automation_ref"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "properties": {
+                    "trigger": {
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "jira_status_transition",
+                            "jira_assignee_changed",
+                            "jira_field_changed"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "mapping_ref",
+                    "automation_ref"
+                  ],
+                  "properties": {
+                    "mode": {
+                      "const": "native_automation"
+                    }
+                  }
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "condition"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "fact_bindings",
+                    "mapping_ref"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "fact_bindings"
+                  ]
+                },
+                "then": {
+                  "required": [
+                    "condition",
+                    "mapping_ref"
+                  ]
+                }
+              },
+              {
+                "if": {
+                  "required": [
+                    "specialist_ref"
+                  ]
+                },
+                "then": {
+                  "properties": {
+                    "mode": {
+                      "enum": [
+                        "agent_guided",
+                        "agent_action"
+                      ]
+                    },
+                    "trigger": {
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "user_request",
+                            "conflict_detected"
+                          ]
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "kind": {
+            "const": "specialist-agent"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "data": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string",
+                "minLength": 1
+              },
+              "purpose": {
+                "type": "string",
+                "minLength": 1
+              },
+              "role_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "skill_refs": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "invocation": {
+                "enum": [
+                  "explicit_request",
+                  "on_demand_review"
+                ]
+              },
+              "input_contract_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "output_contract_ref": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+              },
+              "required_capabilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "jira.read",
+                    "slack.read",
+                    "github.read",
+                    "figma.read",
+                    "docs.read"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "optional_capabilities": {
+                "type": "array",
+                "items": {
+                  "enum": [
+                    "jira.read",
+                    "slack.read",
+                    "github.read",
+                    "figma.read",
+                    "docs.read"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              "execution_policy": {
+                "const": "read_only"
+              },
+              "fallback": {
+                "enum": [
+                  "parent_review_labeled",
+                  "block"
+                ]
+              },
+              "completion_criteria": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              },
+              "test_cases": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "uniqueItems": true,
+                "minItems": 1
+              }
+            },
+            "required": [
+              "title",
+              "purpose",
+              "role_ref",
+              "skill_refs",
+              "invocation",
+              "input_contract_ref",
+              "output_contract_ref",
+              "required_capabilities",
+              "optional_capabilities",
+              "execution_policy",
+              "fallback",
+              "completion_criteria",
+              "test_cases"
+            ],
+            "additionalProperties": false
+          }
+        }
+      }
+    }
+  ],
+  "$defs": {
+    "condition": {
+      "oneOf": [
+        {
+          "type": "object",
+          "properties": {
+            "all": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "required": [
+            "all"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "any": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 32,
+              "items": {
+                "$ref": "#/$defs/condition"
+              }
+            }
+          },
+          "required": [
+            "any"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "not": {
+              "$ref": "#/$defs/condition"
+            }
+          },
+          "required": [
+            "not"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+            },
+            "op": {
+              "enum": [
+                "eq",
+                "ne"
+              ]
+            },
+            "value": {
+              "type": [
+                "string",
+                "number",
+                "boolean"
+              ]
+            }
+          },
+          "required": [
+            "fact",
+            "op",
+            "value"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fact": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*$"
+            },
+            "op": {
+              "const": "in"
+            },
+            "values": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean"
+                ]
+              }
+            }
+          },
+          "required": [
+            "fact",
+            "op",
+            "values"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  }
+}

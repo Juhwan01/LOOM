@@ -1,0 +1,33 @@
+{
+  "id": "project.example",
+  "kind": "project",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "org.example",
+    "role.product-planner",
+    "connection.jira"
+  ],
+  "optional": [],
+  "data": {
+    "name": "Example Project",
+    "team_ref": "product",
+    "jira_site": "EXAMPLE_SITE",
+    "jira_issue_id": "10001",
+    "jira_issue_key": "PAY-100",
+    "repositories": [
+      "example/repo"
+    ],
+    "slack_channel": "EXAMPLE_CHANNEL_ID",
+    "figma_links": [],
+    "document_links": [],
+    "owners": [
+      {
+        "role_ref": "role.product-planner",
+        "service_user_id": "EXAMPLE_USER_ID"
+      }
+    ]
+  }
+}

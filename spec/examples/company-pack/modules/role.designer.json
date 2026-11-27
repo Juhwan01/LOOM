@@ -1,0 +1,36 @@
+{
+  "id": "role.designer",
+  "kind": "role",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "name": "디자이너",
+    "description": "UX·접근성·디자인 시스템",
+    "mission": "사용자 경험과 시각적 일관성",
+    "responsibilities": [
+      "UX·접근성·디자인 시스템 검토"
+    ],
+    "perspectives": [
+      "사용자 경험과 시각적 일관성"
+    ],
+    "decision_criteria": [
+      "요구사항과 근거 확인"
+    ],
+    "risks": [
+      "누락 및 타 직무 영향"
+    ],
+    "collaboration": [
+      "담당자 확인 요청"
+    ],
+    "boundaries": [
+      "타 직무 승인 대체 금지"
+    ],
+    "audience_focus": [
+      "UX·접근성·디자인 시스템"
+    ]
+  }
+}

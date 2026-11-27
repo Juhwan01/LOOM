@@ -1,0 +1,22 @@
+{
+  "id": "guide.start",
+  "kind": "guide",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "title": "첫 사용",
+    "description": "Jira와 Slack 연결 후 자연어로 업무 확인",
+    "examples": [
+      "담당 프로젝트의 미결 업무를 정리해 줘."
+    ],
+    "steps": [
+      "Process Pack 이식",
+      "필요한 연결 인증",
+      "팀과 직무 선택"
+    ]
+  }
+}

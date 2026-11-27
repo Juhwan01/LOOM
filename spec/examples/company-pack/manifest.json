@@ -1,0 +1,156 @@
+{
+  "protocol": "3",
+  "pack_id": "example-company",
+  "organization_id": "example-company",
+  "title": "Example Company Pack",
+  "modules": [
+    {
+      "id": "role.designer",
+      "path": "modules/role.designer.json",
+      "sha256": "6807bc4e4ea5c4e26c526a982a567fb240faabb969974c1abf25465dba323076"
+    },
+    {
+      "id": "role.product-planner",
+      "path": "modules/role.product-planner.json",
+      "sha256": "f601ee99ca29ba976b95535507f07c8d399e1a9de17727f5c043e502eacb4abe"
+    },
+    {
+      "id": "role.backend-engineer",
+      "path": "modules/role.backend-engineer.json",
+      "sha256": "02f7a2c72620246299fc7d1caac371c7702dc2e73923e4dbf438c8a8a0cfea37"
+    },
+    {
+      "id": "role.frontend-engineer",
+      "path": "modules/role.frontend-engineer.json",
+      "sha256": "fd95b1fec4feab62080ffe74990a60d7ccbc9cb24b16b4e1db222f11f915044b"
+    },
+    {
+      "id": "role.ai-engineer",
+      "path": "modules/role.ai-engineer.json",
+      "sha256": "f93213201cb10860c0b6850515a6bb674aff4f78a099f72abb794cdb5256881b"
+    },
+    {
+      "id": "org.example",
+      "path": "modules/org.example.json",
+      "sha256": "50c6f9e57def4a060aee6ce259dbaba85dc6c687ee983680c8334037a1736475"
+    },
+    {
+      "id": "policy.common",
+      "path": "modules/policy.common.json",
+      "sha256": "5b63019b2e2532392c0e7703478d4596ce533e9128c03483fbb23f6c4e752ae1"
+    },
+    {
+      "id": "connection.jira",
+      "path": "modules/connection.jira.json",
+      "sha256": "597fa3f8d579890bd7f565fb6a91dbd0d618c880128ed8d01c64cf1748ddefce"
+    },
+    {
+      "id": "connection.slack",
+      "path": "modules/connection.slack.json",
+      "sha256": "cce0d4ba1686fdc78989d9f5c5aabb2c366c3adba116bb0fe0b8da2ffb1f000f"
+    },
+    {
+      "id": "connection.github",
+      "path": "modules/connection.github.json",
+      "sha256": "7f60e7ca3ad20e2a0848fcd2f01879629459e61b055cdaa5b0215d88014dae7c"
+    },
+    {
+      "id": "connection.figma",
+      "path": "modules/connection.figma.json",
+      "sha256": "00b9d954641d42c68444d9480bc0fdbd9b693029c95255ab87efbb4aaeb08118"
+    },
+    {
+      "id": "connection.docs",
+      "path": "modules/connection.docs.json",
+      "sha256": "36db7367f9dab9bc8ac383df5f19d5dfc73bb2814677b19199b2c7329fefb2d3"
+    },
+    {
+      "id": "mapping.slack",
+      "path": "modules/mapping.slack.json",
+      "sha256": "5d71f8f970a595f5d90619818546951902f53e6aefd70c70ba0fa03621441624"
+    },
+    {
+      "id": "mapping.jira",
+      "path": "modules/mapping.jira.json",
+      "sha256": "34ab79fef74ab979fb4fa0948c379e49c10d340e3dee1369acfb8c3e4abb5126"
+    },
+    {
+      "id": "project.example",
+      "path": "modules/project.example.json",
+      "sha256": "f09e82a4e3ab1f3ce3f4fbecae01d6bc7c3898e492696e8bcb81da9adcf21580"
+    },
+    {
+      "id": "guide.start",
+      "path": "modules/guide.start.json",
+      "sha256": "48ee81602c73359d666ca41a43ce98c5e47e53c61f2c054834330026b38d0dc2"
+    },
+    {
+      "id": "skill.handoff",
+      "path": "modules/skill.handoff.json",
+      "sha256": "002932be4e79c3dff69b91767b5583df3369511258b764c272ce231f7e1b512a"
+    },
+    {
+      "id": "template.handoff",
+      "path": "modules/template.handoff.json",
+      "sha256": "768451e077c386b80999d69356faaec4e70f7257749652a5e093f640c85b425c"
+    },
+    {
+      "id": "response.handoff",
+      "path": "modules/response.handoff.json",
+      "sha256": "c7180b1ce4aea3e1cdd6530d9698d7904e183cd0cc05e5ac54d4f29ca97dc426"
+    },
+    {
+      "id": "notification.handoff",
+      "path": "modules/notification.handoff.json",
+      "sha256": "983067e27a56fc1007fba50f65804ec3528150c217ff2cc1f26262cc3ef16000"
+    },
+    {
+      "id": "process.handoff",
+      "path": "modules/process.handoff.json",
+      "sha256": "472f69132e8c2531602a028d86befd35856b4ff34ee20b447737a0e0b55fda6a"
+    },
+    {
+      "id": "template.handoff.product",
+      "path": "modules/template.handoff.product.json",
+      "sha256": "3bc4ba9bf91974f6c48670b39a2dc75c591460593310c81c22740b5b73a5483e"
+    },
+    {
+      "id": "role.qa",
+      "path": "modules/role.qa.json",
+      "sha256": "55743c79a3b1f84591d8e091438fe25def49bfe75f1829183b1da1b961f72c50"
+    },
+    {
+      "id": "skill.qa-review",
+      "path": "modules/skill.qa-review.json",
+      "sha256": "841745eb17f0590bea422299ad35cd81ab31270490fbc102c143901cbd17ddc4"
+    },
+    {
+      "id": "specialist.qa-review",
+      "path": "modules/specialist.qa-review.json",
+      "sha256": "a4d6c3c71dc8950e8e51320a38e91a6b4711248017178b4378dd0b3f9e4a0c48"
+    },
+    {
+      "id": "template.qa-review",
+      "path": "modules/template.qa-review.json",
+      "sha256": "2be15e7fafc98d160ad509ab0e15a60afdea66713ef19cc445c41d6d038898cf"
+    },
+    {
+      "id": "response.qa-review",
+      "path": "modules/response.qa-review.json",
+      "sha256": "83da8a86c6703aca30d145a0186f6e7fb9200a9c7e997aabae000b68e11e8604"
+    }
+  ],
+  "unresolved": [
+    {
+      "subject": "모든 EXAMPLE_* 서비스 매핑 및 승인",
+      "reason": "가상 사례이며 실제 회사 자료가 없음",
+      "blocking": true
+    },
+    {
+      "subject": "specialist.qa-review",
+      "reason": "가상 QA 담당자 및 Host tool 제한 검증 전",
+      "blocking": true
+    }
+  ],
+  "release_sequence": 1
+}

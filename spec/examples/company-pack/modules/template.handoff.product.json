@@ -1,0 +1,18 @@
+{
+  "id": "template.handoff.product",
+  "kind": "template",
+  "scope": {
+    "type": "team",
+    "ref": "product"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "template.handoff"
+  ],
+  "optional": [],
+  "data": {
+    "format": "markdown",
+    "text": "## [Product] {{work-id}}\n목적: {{objective}}\n완료 조건: {{acceptance-criteria}}\n근거: {{references}}\n미확인: {{open-questions}}"
+  },
+  "override_of": "template.handoff"
+}

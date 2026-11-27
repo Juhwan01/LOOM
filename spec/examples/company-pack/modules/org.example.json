@@ -1,0 +1,40 @@
+{
+  "id": "org.example",
+  "kind": "organization",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "role.designer",
+    "role.product-planner",
+    "role.backend-engineer",
+    "role.frontend-engineer",
+    "role.ai-engineer",
+    "role.qa"
+  ],
+  "optional": [],
+  "data": {
+    "name": "Example Company",
+    "teams": [
+      {
+        "id": "product",
+        "name": "Product",
+        "description": "기획 업무"
+      },
+      {
+        "id": "engineering",
+        "name": "Engineering",
+        "description": "개발 업무"
+      }
+    ],
+    "role_refs": [
+      "role.designer",
+      "role.product-planner",
+      "role.backend-engineer",
+      "role.frontend-engineer",
+      "role.ai-engineer",
+      "role.qa"
+    ]
+  }
+}

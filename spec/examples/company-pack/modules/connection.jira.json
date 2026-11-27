@@ -1,0 +1,24 @@
+{
+  "id": "connection.jira",
+  "kind": "connection",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "provider": "jira",
+    "resource": "EXAMPLE_JIRA_RESOURCE",
+    "auth_modes": [
+      "user_oauth"
+    ],
+    "required": true,
+    "reuse_existing": true,
+    "allow_deferred": false,
+    "capabilities": [
+      "jira.read",
+      "jira.write"
+    ]
+  }
+}

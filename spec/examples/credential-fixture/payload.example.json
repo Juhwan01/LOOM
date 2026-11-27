@@ -1,0 +1,11 @@
+{
+  "pack_id": "example-credential-001",
+  "organization_id": "example-company",
+  "recipient_id": "EXAMPLE_EMPLOYEE_ID",
+  "entries": [
+    {
+      "credential_ref": "github-company-read",
+      "secret": "<PLACEHOLDER_ONLY_NOT_A_TOKEN>"
+    }
+  ]
+}

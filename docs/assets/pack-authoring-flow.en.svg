@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 508" width="1080" height="508" role="img" aria-label="Pack authoring and distribution">
+<title>Pack authoring and distribution</title>
+<rect width="1080" height="508" rx="28" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect x="32" y="32" width="1016" height="84" rx="16" fill="#234a5c" stroke="#234a5c" stroke-width="2"/>
+<text x="540.0" y="68" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Company materials + standalone Protocol</text>
+<text x="540.0" y="95" text-anchor="middle" font-size="15.5" fill="#e3eef1">Planning documents, ticket/notification examples, document templates</text>
+<path d="M540.0 125 V141 M535.0 136 L540.0 142 L545.0 136" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="152" width="1016" height="84" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="188" text-anchor="middle" font-size="21" font-weight="700" fill="#1b3447">Any authoring agent</text>
+<text x="540.0" y="215" text-anchor="middle" font-size="15.5" fill="#4a5b66">Generates complete Pack files to the spec; no separate builder service</text>
+<path d="M540.0 245 V261 M535.0 256 L540.0 262 L545.0 256" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="272" width="1016" height="84" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="308" text-anchor="middle" font-size="21" font-weight="700" fill="#1b3447">Admin review and validation</text>
+<text x="540.0" y="335" text-anchor="middle" font-size="15.5" fill="#4a5b66">Business-meaning review, schema and dependencies, real service mapping</text>
+<path d="M540.0 365 V381 M535.0 376 L540.0 382 L545.0 376" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="392" width="1016" height="84" rx="16" fill="#234a5c" stroke="#234a5c" stroke-width="2"/>
+<text x="540.0" y="428" text-anchor="middle" font-size="21" font-weight="700" fill="#ffffff">Approved Pack distribution</text>
+<text x="540.0" y="455" text-anchor="middle" font-size="15.5" fill="#e3eef1">Existing Git/deployment path or file import</text>
+</g></svg>

@@ -1,0 +1,36 @@
+{
+  "id": "role.ai-engineer",
+  "kind": "role",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "name": "AI 엔지니어",
+    "description": "모델·도구·평가·비용",
+    "mission": "AI 기능의 신뢰성과 효율",
+    "responsibilities": [
+      "모델·도구·평가·비용 검토"
+    ],
+    "perspectives": [
+      "AI 기능의 신뢰성과 효율"
+    ],
+    "decision_criteria": [
+      "요구사항과 근거 확인"
+    ],
+    "risks": [
+      "누락 및 타 직무 영향"
+    ],
+    "collaboration": [
+      "담당자 확인 요청"
+    ],
+    "boundaries": [
+      "타 직무 승인 대체 금지"
+    ],
+    "audience_focus": [
+      "모델·도구·평가·비용"
+    ]
+  }
+}

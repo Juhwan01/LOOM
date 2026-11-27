@@ -1,0 +1,17 @@
+{
+  "id": "template.handoff",
+  "kind": "template",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "format": "markdown",
+    "text": "## {{work-id}} 업무 전달\n목적: {{objective}}\n완료 조건: {{acceptance-criteria}}\n근거: {{references}}\n미확인: {{open-questions}}"
+  },
+  "overridable_fields": [
+    "/data/text"
+  ]
+}

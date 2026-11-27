@@ -1,0 +1,44 @@
+{
+  "id": "response.qa-review",
+  "kind": "response",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "template.qa-review"
+  ],
+  "optional": [],
+  "data": {
+    "fields": [
+      {
+        "name": "work-id",
+        "type": "string",
+        "required": true,
+        "description": "업무 ID"
+      },
+      {
+        "name": "findings",
+        "type": "string_array",
+        "required": true,
+        "description": "발견 사항"
+      },
+      {
+        "name": "references",
+        "type": "string_array",
+        "required": true,
+        "description": "근거"
+      },
+      {
+        "name": "unverified",
+        "type": "string_array",
+        "required": true,
+        "description": "미확인 사항"
+      }
+    ],
+    "template_ref": "template.qa-review",
+    "audience_adaptation": true,
+    "preserve_facts": true,
+    "missing_policy": "block"
+  }
+}

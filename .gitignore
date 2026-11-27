@@ -1,0 +1,13 @@
+# Local agent tooling state
+.omc/
+
+# OS / editor
+.DS_Store
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# Design documents kept locally for implementation, not published
+docs/design/

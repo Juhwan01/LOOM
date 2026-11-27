@@ -1,0 +1,97 @@
+{
+  "id": "process.handoff",
+  "kind": "process",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "skill.handoff",
+    "response.handoff",
+    "notification.handoff",
+    "mapping.jira",
+    "connection.jira",
+    "connection.slack",
+    "project.example"
+  ],
+  "optional": [
+    "connection.figma"
+  ],
+  "data": {
+    "title": "기획 완료 전달",
+    "purpose": "승인된 요구사항 전달",
+    "mode": "native_automation",
+    "trigger": {
+      "type": "jira_status_transition",
+      "status_ref": "requirement-ready"
+    },
+    "skill_ref": "skill.handoff",
+    "response_ref": "response.handoff",
+    "notification_ref": "notification.handoff",
+    "mapping_ref": "mapping.jira",
+    "automation_ref": "EXAMPLE_RULE_ID",
+    "required_capabilities": [
+      "jira.read",
+      "slack.notify"
+    ],
+    "optional_capabilities": [
+      "figma.read"
+    ],
+    "fallback": {
+      "figma.read": "approved_documents",
+      "slack.notify": "draft",
+      "jira.read": "block"
+    },
+    "completion_criteria": [
+      "실제 승인된 자동화가 적용되고 전달 성공 확인"
+    ],
+    "fact_bindings": {
+      "requirement-approved": {
+        "source": "jira_field",
+        "field_ref": "requirement-approved-field",
+        "value_type": "boolean"
+      },
+      "design-approved": {
+        "source": "jira_field",
+        "field_ref": "design-approved-field",
+        "value_type": "boolean"
+      },
+      "urgent": {
+        "source": "jira_field",
+        "field_ref": "urgent-field",
+        "value_type": "boolean"
+      }
+    },
+    "condition": {
+      "all": [
+        {
+          "fact": "requirement-approved",
+          "op": "eq",
+          "value": true
+        },
+        {
+          "any": [
+            {
+              "fact": "design-approved",
+              "op": "eq",
+              "value": true
+            },
+            {
+              "fact": "urgent",
+              "op": "eq",
+              "value": true
+            }
+          ]
+        }
+      ]
+    },
+    "scope_filter": {
+      "teams": [
+        "product"
+      ],
+      "projects": [
+        "project.example"
+      ]
+    }
+  }
+}

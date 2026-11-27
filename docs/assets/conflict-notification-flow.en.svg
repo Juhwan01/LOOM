@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 380" width="1080" height="380" role="img" aria-label="Conflict notification flow">
+<title>Conflict notification flow</title>
+<rect width="1080" height="380" rx="28" fill="#ffffff"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif">
+<rect x="32" y="32" width="1016" height="52" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="65" text-anchor="middle" font-size="18" font-weight="500" fill="#1b3447">Mismatch found during work → verify it is the same scope, version and state</text>
+<path d="M540.0 93 V109 M535.0 104 L540.0 110 L545.0 104" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="120" width="1016" height="52" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="153" text-anchor="middle" font-size="18" font-weight="500" fill="#1b3447">Look up evidence and owners → check what may be shared and whether a request is already open</text>
+<path d="M540.0 181 V197 M535.0 192 L540.0 198 L545.0 192" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="208" width="1016" height="52" rx="16" fill="#234a5c" stroke="#234a5c" stroke-width="2"/>
+<text x="540.0" y="241" text-anchor="middle" font-size="18" font-weight="600" fill="#ffffff">Automatically send a confirmation request to an approved Slack channel/thread</text>
+<path d="M540.0 269 V285 M535.0 280 L540.0 286 L545.0 280" fill="none" stroke="#6b7f8a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="32" y="296" width="1016" height="52" rx="16" fill="#f3f7f8" stroke="#a9c4cc" stroke-width="2"/>
+<text x="540.0" y="329" text-anchor="middle" font-size="18" font-weight="500" fill="#1b3447">Owner confirms → official document/issue updated → reflected in later work</text>
+</g></svg>

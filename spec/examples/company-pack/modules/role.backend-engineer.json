@@ -1,0 +1,36 @@
+{
+  "id": "role.backend-engineer",
+  "kind": "role",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "name": "백엔드",
+    "description": "API·데이터·안정성",
+    "mission": "서비스 계약과 정합성",
+    "responsibilities": [
+      "API·데이터·안정성 검토"
+    ],
+    "perspectives": [
+      "서비스 계약과 정합성"
+    ],
+    "decision_criteria": [
+      "요구사항과 근거 확인"
+    ],
+    "risks": [
+      "누락 및 타 직무 영향"
+    ],
+    "collaboration": [
+      "담당자 확인 요청"
+    ],
+    "boundaries": [
+      "타 직무 승인 대체 금지"
+    ],
+    "audience_focus": [
+      "API·데이터·안정성"
+    ]
+  }
+}

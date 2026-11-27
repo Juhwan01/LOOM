@@ -1,0 +1,21 @@
+{
+  "id": "mapping.jira",
+  "kind": "mapping",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "connection.jira"
+  ],
+  "optional": [],
+  "data": {
+    "provider": "jira",
+    "entries": {
+      "requirement-ready": "EXAMPLE_STATUS_ID",
+      "requirement-approved-field": "EXAMPLE_FIELD_1",
+      "design-approved-field": "EXAMPLE_FIELD_2",
+      "urgent-field": "EXAMPLE_FIELD_3"
+    }
+  }
+}

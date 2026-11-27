@@ -1,0 +1,27 @@
+{
+  "id": "skill.qa-review",
+  "kind": "skill",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "policy.common"
+  ],
+  "optional": [],
+  "data": {
+    "title": "QA 검토",
+    "purpose": "독립적 변경 검토",
+    "instructions": [
+      "승인된 요구사항 및 변경 근거 읽기",
+      "미실행 테스트를 통과로 표시하지 않기"
+    ],
+    "required_context": [
+      "work-id",
+      "references"
+    ],
+    "completion_criteria": [
+      "근거·발견 사항·미확인 사항 전달"
+    ]
+  }
+}

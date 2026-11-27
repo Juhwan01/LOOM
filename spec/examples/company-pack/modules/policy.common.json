@@ -1,0 +1,17 @@
+{
+  "id": "policy.common",
+  "kind": "policy",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "rules": [
+      "공식 산출물에 근거 링크와 미확인 사항을 표시한다.",
+      "개인 작업 순서를 강제하지 않는다."
+    ],
+    "mandatory": true
+  }
+}

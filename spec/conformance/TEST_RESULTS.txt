@@ -1,0 +1,27 @@
+PASS fixture schema, hashes, selected references and graph
+PASS 8 truth-table cases, unknown/NOT, compound scope
+PASS rejected missing module
+PASS rejected cycle
+PASS rejected duplicate id
+PASS rejected missing automation
+PASS rejected unknown fact
+PASS rejected wrong fact type
+PASS rejected unknown mapping
+PASS rejected wrong team
+PASS rejected unknown action
+PASS rejected empty condition
+PASS assignee and field change shapes
+Fixture remains unsigned/unresolved: not eligible for activation.
+
+PASS 27 modules including QA role and specialist; manifest/hash/schema/reference checks
+PASS rejected missing role
+PASS rejected wrong role kind
+PASS rejected missing input contract
+PASS rejected write capability
+PASS rejected unapproved tool field
+PASS rejected missing connection dependency
+PASS rejected recursive dependency
+PASS rejected removed skill
+PASS rejected wrong scope
+PASS rejected native automation delegation
+PASS fixture remains blocked from activation; Host enforcement, result contracts and authorization need integration tests

@@ -1,0 +1,26 @@
+{
+  "id": "connection.github",
+  "kind": "connection",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "provider": "github",
+    "resource": "EXAMPLE_GITHUB_RESOURCE",
+    "auth_modes": [
+      "personal_auth",
+      "managed_read_token"
+    ],
+    "required": false,
+    "reuse_existing": true,
+    "allow_deferred": true,
+    "capabilities": [
+      "github.read",
+      "github.write"
+    ],
+    "credential_ref": "github-company-read"
+  }
+}

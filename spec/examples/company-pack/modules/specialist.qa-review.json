@@ -1,0 +1,47 @@
+{
+  "id": "specialist.qa-review",
+  "kind": "specialist-agent",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "role.qa",
+    "skill.qa-review",
+    "response.handoff",
+    "response.qa-review",
+    "connection.github",
+    "policy.common"
+  ],
+  "optional": [
+    "connection.jira"
+  ],
+  "data": {
+    "title": "QA 독립 검토",
+    "purpose": "변경의 회귀 위험과 검증 누락을 읽기 전용으로 평가",
+    "role_ref": "role.qa",
+    "skill_refs": [
+      "skill.qa-review"
+    ],
+    "invocation": "on_demand_review",
+    "input_contract_ref": "response.handoff",
+    "output_contract_ref": "response.qa-review",
+    "required_capabilities": [
+      "github.read"
+    ],
+    "optional_capabilities": [
+      "jira.read"
+    ],
+    "execution_policy": "read_only",
+    "fallback": "parent_review_labeled",
+    "completion_criteria": [
+      "근거와 발견 사항 전달",
+      "미확인 사항 표시"
+    ],
+    "test_cases": [
+      "필수 입력 누락 시 차단",
+      "도구 제한 미지원 시 위임 금지",
+      "부모 검토 대체 시 독립 검토 아님 표시"
+    ]
+  }
+}

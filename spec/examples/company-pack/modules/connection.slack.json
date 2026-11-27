@@ -1,0 +1,24 @@
+{
+  "id": "connection.slack",
+  "kind": "connection",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "provider": "slack",
+    "resource": "EXAMPLE_SLACK_RESOURCE",
+    "auth_modes": [
+      "user_oauth"
+    ],
+    "required": true,
+    "reuse_existing": true,
+    "allow_deferred": false,
+    "capabilities": [
+      "slack.read",
+      "slack.notify"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "format": "1",
+  "pack_id": "example-credential-001",
+  "organization_id": "example-company",
+  "recipient_id": "EXAMPLE_EMPLOYEE_ID",
+  "recipient_key_fingerprint": "0000000000000000000000000000000000000000000000000000000000000000",
+  "issuer_key_id": "example-issuer",
+  "issued_at": "2026-11-24T00:00:00Z",
+  "expires_at": "2026-12-01T00:00:00Z",
+  "payload_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+  "entries": [
+    {
+      "credential_ref": "github-company-read",
+      "provider": "github",
+      "auth_type": "fine_grained_pat",
+      "resource": "EXAMPLE_GITHUB_RESOURCE",
+      "permissions": [
+        "contents:read",
+        "metadata:read"
+      ],
+      "expires_at": "2027-01-31T00:00:00Z"
+    }
+  ],
+  "replace_existing": false
+}

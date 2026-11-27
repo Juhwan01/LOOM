@@ -1,0 +1,18 @@
+{
+  "id": "mapping.slack",
+  "kind": "mapping",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "connection.slack"
+  ],
+  "optional": [],
+  "data": {
+    "provider": "slack",
+    "entries": {
+      "project-channel": "EXAMPLE_CHANNEL_ID"
+    }
+  }
+}

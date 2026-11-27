@@ -1,0 +1,26 @@
+{
+  "id": "notification.handoff",
+  "kind": "notification",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [
+    "mapping.slack",
+    "role.designer",
+    "role.frontend-engineer",
+    "response.handoff"
+  ],
+  "optional": [],
+  "data": {
+    "channel_ref": "mapping.slack",
+    "recipient_roles": [
+      "role.designer",
+      "role.frontend-engineer"
+    ],
+    "response_ref": "response.handoff",
+    "approval": "per_action",
+    "dedupe": "event_id",
+    "missing_recipient": "draft"
+  }
+}

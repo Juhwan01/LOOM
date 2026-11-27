@@ -1,0 +1,17 @@
+{
+  "id": "template.qa-review",
+  "kind": "template",
+  "scope": {
+    "type": "company"
+  },
+  "owner": "example-process-owner",
+  "required": [],
+  "optional": [],
+  "data": {
+    "format": "markdown",
+    "text": "업무: {{work-id}}\n발견: {{findings}}\n근거: {{references}}\n미확인: {{unverified}}"
+  },
+  "overridable_fields": [
+    "/data/text"
+  ]
+}
